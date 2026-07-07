@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styling & Stardew Valley Pastel Pink Sky */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #fbc4ab, #f08080, #f4978e);
+            font-family: 'Press Start 2P', monospace;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        /* Interactive Stardew Pixelated Clouds & Sky Layer */
+        .sky-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 8px 0 0 rgba(255,255,255,0.4), 
+                8px 4px 0 0 rgba(255,255,255,0.4), 
+                -8px 4px 0 0 rgba(255,255,255,0.4);
+            width: 80px;
+            height: 16px;
+            animation: drift 25s linear infinite;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .cloud:hover {
+            transform: scaleX(1.3) translateY(-5px);
+        }
+        .cloud.two {
+            top: 15%;
+            width: 120px;
+            height: 20px;
+            animation: drift 40s linear infinite;
+            animation-delay: -10s;
+            opacity: 0.5;
+        }
+
+        .star {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            box-shadow: 0 0 4px #fff;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        /* Stardew Menu Style Container Card */
+        .card {
+            background: #fceade; 
+            padding: 40px 30px;
+            border-radius: 4px; 
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            z-index: 10;
+            border: 6px solid #8b5a2b; 
+            outline: 6px solid #e29578;
+            outline-offset: -12px;
+            box-shadow: 0 12px 0px rgba(0, 0, 0, 0.15);
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        /* PG3D Pink Headers */
+        h1 {
+            color: #ff3366;
+            font-size: 1.4rem;
+            line-height: 1.5;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px #590d22; 
+        }
+
+        p.intro {
+            color: #d94e6c;
+            font-size: 0.75rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* Animated Pulsing Gift Box */
+        .cake {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: pulseBeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(4px 4px 0px rgba(0,0,0,0.1));
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.1s;
+        }
+        
+        /* Class added via JavaScript when exploded */
+        .cake.explode-pop {
+            animation: cakePop 0.4s ease-out forwards;
+        }
+
+        /* Retro Button Layout */
+        .magic-btn {
+            background: linear-gradient(180deg, #ff5c8a, #ff3366);
+            color: white;
+            border: 4px solid #590d22;
+            font-family: 'Press Start 2P', monospace;
+            padding: 15px 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 0px #590d22; 
+            transition: all 0.1s ease;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .magic-btn:hover {
+            background: linear-gradient(180deg, #ff758f, #ff5c8a);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0px #590d22;
+        }
+
+        .magic-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0px #590d22;
+        }
+
+        /* Hidden Message Box Styling */
+        .message-box {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 0;
+        }
+
+        .message-box.reveal {
+            max-height: 800px;
+            opacity: 1;
+            margin-top: 25px;
+        }
+
+        .message-content {
+            background: #fff0f3;
+            padding: 20px;
+            border: 4px dashed #ff3366;
+            color: #ff3366; 
+            font-size: 0.65rem;
+            line-height: 1.8;
+            text-align: left;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+            min-height: 150px;
+            word-wrap: break-word;
+        }
+
+        /* Floating Hearts Layer & Interactive Particles */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            color: rgba(255, 77, 109, 0.5);
+            font-size: 1.3rem;
+            animation: flyUpward linear infinite;
+            pointer-events: auto; 
+            cursor: cell;
+            transition: transform 0.3s;
+        }
+        .heart:hover {
+            transform: scale(2) rotate(45deg);
+            color: #ff3366;
+        }
+
+        /* Confetti Burst & Cake Explode Particles */
+        .confetti {
+            position: absolute;
+            z-index: 15;
+            font-size: 1.2rem;
+            pointer-events: none;
+            animation: popOut 1s ease-out forwards;
+        }
+
+        /* Keyframes for Animations */
+        @keyframes drift {
+            0% { left: -150px; }
+            100% { left: 100vw; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes pulseBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.08); }
+            40% { transform: scale(1.02); }
+            60% { transform: scale(1.12); }
+        }
+
+        @keyframes cakePop {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.4) rotate(-8deg); opacity: 0.9; }
+            60% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes flyUpward {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(0.8) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes popOut {
+            0% { transform: translate(0, 0) scale(0.3) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(1.4) rotate(var(--r)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hidden Background Audio Player -->
+    <!-- REPLACE "your-song.mp3" WITH YOUR ACTUAL SONG FILENAME -->
+    <audio id="bg-music" src="Best Friend (Instrumental).mp3" loop></audio>
+
+    <div class="sky-elements">
+        <div class="cloud" style="top: 10%;"></div>
+        <div class="cloud two"></div>
+        <div class="star" style="top: 8%; left: 15%; animation-delay: 0.5s;"></div>
+        <div class="star" style="top: 25%; left: 80%; animation-delay: 1.2s;"></div>
+        <div class="star" style="top: 40%; left: 8%; animation-delay: 0.2s;"></div>
+        <div class="star" style="top: 18%; left: 65%; animation-delay: 0.9s;"></div>
+    </div>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <div class="card">
+        <div class="cake" id="cake-box" onclick="clickBox(event)">🎁</div>
+        <h1>HAPPY BIRTHDAY,<br>NICOLE! 💕</h1>
+        <p class="intro">TODAY IS ALL ABOUT YOU. I MADE A SURPRISE FOR YOU!</p>
+        
+        <button class="magic-btn" id="action-btn" onclick="revealMessage(event)">CLICK ME!!! 💝</button>
+
+        <div class="message-box" id="message-box">
+            <div class="message-content">
+                <p id="personal-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fullMessage = "DEAREST NICOLE,\n\nHAPPY BIRTHDAY SA PINAKAMAGANDA, PINAKACUTE, AT PINAKAMALAKAS KUMAIN NG MAASIM N MATATAMIS SA BUHAY KO! \n\nPROMISE, KAHIT MAPANG-ASAR KA, I WILL ALWAYS BE YOUR NUMBER ONE FAN. THANK YOU SO MUCH FOR ALL THE EFFORTS YOU'VE DONE FOR THE BOTH OF US.\n\nI HOPE YOU HAVE THE VERY BEST, BESTEST DAY TODAY! YOU DESERVE EVERYTHING MAHAL KOOO!!!\n\nTANDAAN MO REREGALUHAN PA KITA, BETCH. HAPPY BIRTHDAY ULIT, MY LOVE! I LOVE YOU SO MUCH! FOREVER AND EVER!! 💖👑";
+        
+        let hasTyped = false;
+
+        // Function to start the audio on user interaction
+        function playAudio() {
+            const audio = document.getElementById('bg-music');
+            if (audio.paused) {
+                audio.play().catch(err => console.log("Audio play blocked initially: ", err));
+            }
+        }
+
+        function revealMessage(event) {
+            playAudio(); // Triggers the song to play
+            
+            const messageBox = document.getElementById('message-box');
+            messageBox.classList.add('reveal');
+            
+            createConfettiBurst(event.clientX, event.clientY, ['✨', '💖', '⭐', '🎵', '🌸', '🍬', '❤️'], 30);
+
+            if (!hasTyped) {
+                hasTyped = true;
+                typeWriterEffect();
+                document.getElementById('action-btn').innerText = "SPARKLE! ✨";
+            }
+        }
+
+        function clickBox(event) {
+            playAudio(); // Triggers the song if they click the box first
+            
+            const cakeBox = document.getElementById('cake-box');
+            if (cakeBox.classList.contains('explode-pop')) return;
+
+            cakeBox.classList.add('explode-pop');
+            
+            const rect = cakeBox.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            createConfettiBurst(centerX, centerY, ['💖', '💕', '🌸', '✨', '🍭', '⭐', '💝'], 25);
+
+            setTimeout(() => {
+                cakeBox.classList.remove('explode-pop');
+            }, 400);
+
+            for (let i = 0; i < 6; i++) {
+                createHeart();
+            }
+        }
+
+        let index = 0;
+        function typeWriterEffect() {
+            if (index < fullMessage.length) {
+                const char = fullMessage.charAt(index);
+                if (char === '\n') {
+                    document.getElementById('personal-message').innerHTML += '<br>';
+                } else {
+                    document.getElementById('personal-message').innerHTML += char;
+                }
+                index++;
+                setTimeout(typeWriterEffect, 25); 
+            }
+        }
+
+        function createConfettiBurst(x, y, items, count) {
+            for(let i = 0; i < count; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.innerText = items[Math.floor(Math.random() * items.length)];
+                
+                confetti.style.left = (x ? x : window.innerWidth/2) + 'px';
+                confetti.style.top = (y ? y : window.innerHeight/2) + 'px';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 140 + 90; 
+                confetti.style.setProperty('--x', Math.cos(angle) * velocity + 'px');
+                confetti.style.setProperty('--y', Math.sin(angle) * velocity + 'px');
+                confetti.style.setProperty('--r', Math.random() * 360 + 'deg');
+
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 1000);
+            }
+        }
+
+        const container = document.getElementById('hearts-container');
+        const heartTypes = ['❤️', '💖', '💝', '💕', '⭐']; 
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's'; 
+            
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
